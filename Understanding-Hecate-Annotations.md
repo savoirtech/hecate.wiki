@@ -5,8 +5,8 @@ Hecate provides a set of annotations to facilitate easy mapping of POJOs to Cass
 (Placeholder) Overview of hecate annotations, how they are used
 
 * @PartitionKey and @ClusteringKey  
-** direct correlation to CQL concepts for keys. 
-** order attribute to specify order similar to CQL command for primary key creation
+* direct correlation to CQL concepts for keys. 
+* order attribute to specify order similar to CQL command for primary key creation
 
 * @Index key - creates a secondary simple index table on the annotated field
 optional name parameter for index table naming
