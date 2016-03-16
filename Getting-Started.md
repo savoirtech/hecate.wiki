@@ -27,7 +27,7 @@
     </dependency>
 
 ### Pojo Annotations
-Pojo annotations come with defaults so that you do not have to do much other than to list your Primary Key. They do however have default overrides and cover Composite Keys with Partition Keys and Clustering Keys.
+Pojo annotations make it dead simple to store data using your pojos. The default values make it so that the quite often, then only field that needs to be annotated is the Primary Key. While this simplicity is nice, the annotations do offer overrides such as Column names, Table names, and Composite Keys with Partition Keys and Clustering Keys.
 
 Simple Pojo using defaults:
 
