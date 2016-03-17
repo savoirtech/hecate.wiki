@@ -29,7 +29,7 @@
 ### Pojo Annotations
 Pojo annotations make it dead simple to store data using your pojos. The default values allow you to quite often only annotate the Primary Key. While this simplicity is nice, annotations do offer overrides such as Column names, Table names, and Composite Keys with Partition Keys and Clustering Keys.
 
-Simple Pojo using defaults:
+**Simple Pojo using defaults:**
 
     Public class User {  
         @Id
@@ -44,3 +44,46 @@ Simple Pojo using defaults:
             this.firstName = firstName;
         }
     }
+
+**Simple Composite Key (2 partition keys):**
+
+    Public class UserCompositeKey {
+        @PartitionKey(order = 0)
+        String userId;
+        @PartitionKey(order = 1)
+        String lastName;
+
+        ...
+    }
+
+    Public class User {
+        @Id
+        UserCompositeKey key;
+        String data;
+
+        ...
+    }
+
+**Composite Key with Clustering Keys (2 partition keys, 2 Clustering Keys):**
+
+    Public class UserCompositeKey {
+        @PartitionKey(order = 0)
+        String userId;
+        @PartitionKey(order = 1)
+        String lastName;
+        @ClusteringColumn(order = 2)
+        String age;
+        @ClusteringColumn(order = 3)
+        String eyeColor;
+
+        ...
+    }
+
+    Public class User {
+        @Id
+        UserCompositeKey key;
+        String data
+
+        ...
+    }
+
