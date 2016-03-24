@@ -26,7 +26,24 @@
         <scope>test</scope>
     </dependency>
 
-### Pojo Annotations
+### Setting Up and Using the DAO Factory
+**Setting Up the Factory**
+
+Just pass in your Cassandra session to the DefaultPojoDaoFactory for a default configuration or pass in a PojoMappingVerifier with the session to give you more options.
+
+    factory = new DefaultPojoDaoFactory(session, new CreateSchemaVerifier(session));
+
+The CreateSchemaVerifier above will auto generate your schema if it does not already exist using your pojos and annotations if needed to generate your schema.
+
+**Creating your DAO**
+
+Simply ask the factory for your pojo dao using the following:
+
+    PojoDao<String, MyPojo> myPojoDao = factory.createPojoDao(MyPojo.class);
+
+You now have instant CRUD operations available for the given class: save, findById, findByIds and delete
+
+### Pojo Annotations 
 Pojo annotations make it dead simple to store data using your pojos. The default values allow you to quite often only annotate the Primary Key. While this simplicity is nice, annotations do offer overrides such as Column names, Table names, and Composite Keys with Partition Keys and Clustering Keys.
 
 **Simple Pojo using defaults:**
