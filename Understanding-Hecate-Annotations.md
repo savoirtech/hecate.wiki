@@ -32,11 +32,41 @@ Both of these will result in the same CQL DDL:
         PRIMARY KEY (key1, key2)
     )
 
-**@ClusteringKey**  
-direct correlation to CQL concepts for keys. 
-order attribute to specify order similar to CQL command for primary key creation
+**@ClusteringKey** 
+ClusteringKey can be used to indicate a field belongs a compound key. There can be more than one. Note that each ClusteringKey annotation must also have an order specified if you have ordered the PartitionKey annotations.
 
-**@Index** key - creates a secondary simple index table on the annotated field
+    public class MyPojo {
+        @PartitionKey(order=1)
+        private String key1;
+        @PartitionKey(order=2)
+        private String key2;
+        @ClusteringKey(order=3
+        private String key3;
+    }
+
+Will generate a DDL that looks like this:
+
+    CREATE TABLE mypojo (
+        key1 text,
+        key2 text,
+        key3 text,
+        PRIMARY KEY ((key1, key2),key3)
+    )
+
+
+**@Index** key 
+creates a secondary simple index table on the annotated field
 optional name parameter for index table naming
-**@Embedded** - allows nesting of Pojos within the Pojo DAO, creates relationship between the two tables?
-**@Column** - allows explicit naming of the column, rather than using pojo field name
+**@Embedded** 
+allows nesting of Pojos within the Pojo DAO, creates relationship between the two tables?
+**@Column**
+Column annotation allows explicit naming of the column, rather than using pojo field name. 
+
+    public class MyPojo {
+        @PartitionKey(order=1)
+        @Column("firstname")
+        private String key;
+        @Column("lastname")
+        private String field;
+ 
+    }
