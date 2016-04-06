@@ -3,7 +3,7 @@
 
 Hecate provides a set of annotations to facilitate easy mapping of POJOs to Cassandra tables. Using these annotations, it is possible to create your schema without writing any CQL statements.
 
-## Overview of Hecate annotations
+## Explanation of Hecate Annotations
 
 * @PartitionKey 
     This will mark a field as part of the Primary Key in the schema. You can have multiple PartitionKey annotations , so long as they are ordered. The ordering is accomplished using the "order" parameter on the annotation
@@ -28,8 +28,7 @@ Hecate provides a set of annotations to facilitate easy mapping of POJOs to Cass
 
       CREATE TABLE mypojo (
         key1 text,
-        key2 text,
-   
+        key2 text,  
         PRIMARY KEY (key1, key2)
     )
 
