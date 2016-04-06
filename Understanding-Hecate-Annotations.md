@@ -6,8 +6,8 @@ Hecate provides a set of annotations to facilitate easy mapping of POJOs to Cass
 ## Overview of Hecate annotations
 
 * one
-* *two 
-* * three
++ two 
+- three
 * @PartitionKey and @ClusteringKey  
 * direct correlation to CQL concepts for keys. 
 * order attribute to specify order similar to CQL command for primary key creation
