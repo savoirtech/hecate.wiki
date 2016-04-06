@@ -6,7 +6,7 @@ Hecate provides a set of annotations to facilitate easy mapping of POJOs to Cass
 ## Explanation of Hecate Annotations
 
 * @PartitionKey 
-This will mark a field as part of the Primary Key in the schema. You can have multiple PartitionKey annotations , so long as they are ordered. The ordering is accomplished using the "order" parameter on the annotation
+* * This will mark a field as part of the Primary Key in the schema. You can have multiple PartitionKey annotations , so long as they are ordered. The ordering is accomplished using the "order" parameter on the annotation
 
     public class MyPojo {
         @PartitionKey(order=0)
@@ -15,7 +15,7 @@ This will mark a field as part of the Primary Key in the schema. You can have mu
         private String key2;
     }
 
-Note that the order values can be any value, so long as they can be ordered.
+* * Note that the order values can be any value, so long as they can be ordered.
 
     public class MyPojo {
         @PartitionKey(order=42)
@@ -24,7 +24,7 @@ Note that the order values can be any value, so long as they can be ordered.
         private String key2;
     }
 
-Both of these will result in the same CQL DDL:
+* * Both of these will result in the same CQL DDL:
 
     CREATE TABLE mypojo (
         key1 text,
@@ -33,8 +33,8 @@ Both of these will result in the same CQL DDL:
     )
 
 * @ClusteringKey  
-* direct correlation to CQL concepts for keys. 
-* order attribute to specify order similar to CQL command for primary key creation
+* * direct correlation to CQL concepts for keys. 
+* *order attribute to specify order similar to CQL command for primary key creation
 
 * @Index key - creates a secondary simple index table on the annotated field
 optional name parameter for index table naming
