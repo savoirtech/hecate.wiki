@@ -24,7 +24,7 @@ Note that the order values can be any value, so long as they can be ordered.
         private String key2;
     }
 
-Both of these will result in the same CQL DDL:
+Both of these are the equivalent of the following CQL DDL:
 
     CREATE TABLE mypojo (
         key1 text,
@@ -45,7 +45,7 @@ ClusteringKey can be used to indicate a field belongs a compound key. There can 
         private String key3;
     }
 
-Will generate a DDL that looks like this:
+Is equivalent to a CQL DDL that looks like this:
 
     CREATE TABLE mypojo (
         key1 text,
@@ -71,7 +71,7 @@ Example:
         private String field;
     }
 
-Will create a DDL like this:
+Equivalent DDL:
 
     CREATE TABLE nametable (
         key text,
@@ -92,7 +92,7 @@ Column annotation allows explicit naming of the column, rather than using pojo f
         private String field;
     }
 
-Will produce DDL:
+Equivalent DDL:
 
     CREATE TABLE nametable (
         firstname text,
