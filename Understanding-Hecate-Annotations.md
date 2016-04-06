@@ -32,7 +32,7 @@ Both of these will result in the same CQL DDL:
         PRIMARY KEY (key1, key2)
     )
 
-**@ClusteringKey** 
+**@ClusteringColumn** 
 ClusteringKey can be used to indicate a field belongs a compound key. There can be more than one. Note that each ClusteringKey annotation must also have an order specified if you have ordered the PartitionKey annotations.
 
     public class MyPojo {
@@ -40,7 +40,7 @@ ClusteringKey can be used to indicate a field belongs a compound key. There can 
         private String key1;
         @PartitionKey(order=2)
         private String key2;
-        @ClusteringKey(order=3
+        @ClusteringColumn(order=3
         private String key3;
     }
 
@@ -53,12 +53,9 @@ Will generate a DDL that looks like this:
         PRIMARY KEY ((key1, key2),key3)
     )
 
-
-**@Index** key 
-creates a secondary simple index table on the annotated field
-optional name parameter for index table naming
 **@Embedded** 
 allows nesting of Pojos within the Pojo DAO, creates relationship between the two tables?
+**@Table**
 **@Column**
 Column annotation allows explicit naming of the column, rather than using pojo field name. 
 
@@ -70,3 +67,6 @@ Column annotation allows explicit naming of the column, rather than using pojo f
         private String field;
  
     }
+**@Cascade**
+**@Ttl**
+**@Ignored**
