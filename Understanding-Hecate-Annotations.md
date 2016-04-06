@@ -1,6 +1,5 @@
 # Overview
 
-
 Hecate provides a set of annotations to facilitate easy mapping of POJOs to Cassandra tables. Using these annotations, it is possible to create your schema without writing any CQL statements.
 
 ## Explanation of Hecate Annotations
@@ -33,6 +32,7 @@ Both of these will result in the same CQL DDL:
     )
 
 **@ClusteringColumn** 
+
 ClusteringKey can be used to indicate a field belongs a compound key. There can be more than one. Note that each ClusteringKey annotation must also have an order specified if you have ordered the PartitionKey annotations.
 
     public class MyPojo {
@@ -54,9 +54,13 @@ Will generate a DDL that looks like this:
     )
 
 **@Embedded** 
+
 allows nesting of Pojos within the Pojo DAO, creates relationship between the two tables?
-**@Table**
-**@Column**
+
+**@Table** 
+
+**@Column** 
+
 Column annotation allows explicit naming of the column, rather than using pojo field name. 
 
     public class MyPojo {
@@ -67,6 +71,9 @@ Column annotation allows explicit naming of the column, rather than using pojo f
         private String field;
  
     }
+
 **@Cascade**
+ 
 **@Ttl**
+ 
 **@Ignored**
