@@ -41,7 +41,7 @@ ClusteringKey can be used to indicate a field belongs a compound key. There can 
         private String key1;
         @PartitionKey(order=2)
         private String key2;
-        @ClusteringColumn(order=3
+        @ClusteringColumn(order=3)
         private String key3;
     }
 
@@ -60,16 +60,24 @@ allows nesting of Pojos within the Pojo DAO, creates relationship between the tw
 
 **@Table([_value_])** 
 
-Table annotation allows explicit naming of the table generated for this pojo.
+Table annotation allows explicit naming of the table generated for this pojo. 
+
+Example:
 
     @Table("nametable")
     public class MyPojo {
         @PartitionKey(order=1)
-        @Column("firstname")
         private String key;
-        @Column("lastname")
         private String field;
     }
+
+Will create a DDL like this:
+
+    CREATE TABLE nametable (
+        key text,
+        field text,  
+        PRIMARY KEY (key)
+    )
 
 **@Column([_value_])** 
 
@@ -79,9 +87,18 @@ Column annotation allows explicit naming of the column, rather than using pojo f
         @PartitionKey(order=1)
         @Column("firstname")
         private String key;
+        @PartitionKey(order=2)
         @Column("lastname")
         private String field;
     }
+
+Will produce DDL:
+
+    CREATE TABLE nametable (
+        firstname text,
+        lastname text,  
+        PRIMARY KEY (firstname,lastname)
+    )
 
 **@Cascade(save=[true|false], delete=[true|false])**
 
