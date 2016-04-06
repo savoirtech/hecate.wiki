@@ -4,7 +4,8 @@ Hecate provides a set of annotations to facilitate easy mapping of POJOs to Cass
 
 ## Explanation of Hecate Annotations
 
-**@PartitionKey** 
+**@PartitionKey(order=[value])** 
+
 This will mark a field as part of the Primary Key in the schema. You can have multiple PartitionKey annotations , so long as they are ordered. The ordering is accomplished using the "order" parameter on the annotation
 
     public class MyPojo {
@@ -31,7 +32,7 @@ Both of these will result in the same CQL DDL:
         PRIMARY KEY (key1, key2)
     )
 
-**@ClusteringColumn** 
+**@ClusteringColumn(order=[value])** 
 
 ClusteringKey can be used to indicate a field belongs a compound key. There can be more than one. Note that each ClusteringKey annotation must also have an order specified if you have ordered the PartitionKey annotations.
 
@@ -57,9 +58,9 @@ Will generate a DDL that looks like this:
 
 allows nesting of Pojos within the Pojo DAO, creates relationship between the two tables?
 
-**@Table** 
+**@Table([value])** 
 
-**@Column** 
+**@Column([value])** 
 
 Column annotation allows explicit naming of the column, rather than using pojo field name. 
 
@@ -72,8 +73,10 @@ Column annotation allows explicit naming of the column, rather than using pojo f
  
     }
 
-**@Cascade**
+**@Cascade(save=[true|false], delete=[true|false])**
  
-**@Ttl**
+**@Ttl([value])**
  
 **@Ignored**
+
+Indicates that the annotated field should be ignored for DDL generation.
